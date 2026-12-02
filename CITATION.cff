@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this code or the projections, please cite the working paper below."
+title: "Bangladesh food price projections, checked against what happened (code and data)"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/razin-kabir/bangladesh-food-price-projections"
+authors:
+  - family-names: Kabir
+    given-names: Razin
+    affiliation: International Food Policy Research Institute (IFPRI)
+preferred-citation:
+  type: report
+  title: "Foresight for Food Markets: Developing and implementing market forecasting methods/models"
+  collection-title: "Integrated Food Policy Research Program (IFPRP) Working Paper"
+  number: "13"
+  institution:
+    name: International Food Policy Research Institute
+  year: 2024
+  month: 7
+  url: "https://hdl.handle.net/10568/149088"
+  authors:
+    - family-names: Dorosh
+      given-names: Paul
+    - family-names: Mustafa
+      given-names: Shoumi
+    - family-names: Kabir
+      given-names: Razin Iqbal
+    - family-names: Shaima
+      given-names: Nabila Afrin

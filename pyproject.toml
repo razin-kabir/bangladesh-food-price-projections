@@ -1,0 +1,20 @@
+[project]
+name = "bangladesh-food-price-projections"
+version = "0.1.0"
+description = "A Python port and test of the IFPRP short-run food price projection method for Bangladesh (IFPRP Working Paper 13)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.10",
+    "pandas>=2.2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "openpyxl>=3.1"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
