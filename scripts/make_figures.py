@@ -2,6 +2,8 @@
 
 - aug2022_projection_{theme}.png: the published projections for coarse rice and red wheat
   against what happened
+- aug2022_projection_stacked_{theme}.png: the same two panels stacked, for narrow columns
+  (used on razinkabir.com)
 - all_commodities_{theme}.png: the same for all ten commodities
 - backtest_coverage_{theme}.png: how often actual prices fell inside the 90% band, by
   months ahead
@@ -119,17 +121,29 @@ def save(fig, name, theme):
     plt.close(fig)
 
 
-def hero(theme, score):
+def hero(theme, score, stacked=False):
     c = THEMES[theme]
-    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.9), dpi=200)
+    if stacked:
+        fig, axes = plt.subplots(2, 1, figsize=(6.4, 6.2), dpi=200)
+    else:
+        fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.9), dpi=200)
     for ax, s in zip(axes, ["rice_coarse", "wheat_red"]):
         panel(ax, s, c, score, label_lines=True)
-    axes[0].set_ylabel("Taka per kg", color=c["soft"], fontsize=8.5)
+    for ax in axes if stacked else axes[:1]:
+        ax.set_ylabel("Taka per kg", color=c["soft"], fontsize=8.5)
     fig.legend(handles=legend_handles(c), loc="upper left", bbox_to_anchor=(0.01, 1.0), ncol=3,
                frameon=False, fontsize=8.5, labelcolor=c["ink"], handlelength=2.4)
-    fig.text(0.01, 0.01, SOURCE, fontsize=7, color=c["soft"], ha="left", va="bottom")
-    fig.subplots_adjust(left=0.07, right=0.94, top=0.80, bottom=0.14, wspace=0.22)
-    save(fig, "aug2022_projection", theme)
+    if stacked:
+        fig.text(0.01, 0.01, SOURCE.replace(" Projections:", "\nProjections:"), fontsize=7,
+                 color=c["soft"], ha="left", va="bottom", linespacing=1.4)
+    else:
+        fig.text(0.01, 0.01, SOURCE, fontsize=7, color=c["soft"], ha="left", va="bottom")
+    if stacked:
+        fig.subplots_adjust(left=0.1, right=0.9, top=0.885, bottom=0.105, hspace=0.5)
+        save(fig, "aug2022_projection_stacked", theme)
+    else:
+        fig.subplots_adjust(left=0.07, right=0.94, top=0.80, bottom=0.14, wspace=0.22)
+        save(fig, "aug2022_projection", theme)
 
 
 def small_multiples(theme, score):
@@ -183,6 +197,7 @@ def main():
     cov = pd.read_csv(ROOT / "results" / "backtest_coverage_by_horizon.csv")
     for theme in THEMES:
         hero(theme, score)
+        hero(theme, score, stacked=True)
         small_multiples(theme, score)
         coverage(theme, cov)
     print("wrote", *sorted(p.name for p in OUT.glob("*.png")))
